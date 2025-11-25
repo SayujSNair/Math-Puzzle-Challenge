@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Math Puzzle Challenge</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      padding: 40px;
+      max-width: 500px;
+      text-align: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      color: #ff5e62;
+      margin-bottom: 30px;
+    }
+
+    .question {
+      font-size: 28px;
+      margin: 20px 0;
+      color: #333;
+    }
+
+    .options button {
+      background: linear-gradient(to right, #36d1dc, #5b86e5);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      margin: 10px;
+      border-radius: 30px;
+      font-size: 18px;
+      transition: transform 0.2s, background 0.3s;
+      cursor: pointer;
+    }
+
+    .options button:hover {
+      background: linear-gradient(to right, #5b86e5, #36d1dc);
+      transform: scale(1.05);
+    }
+
+    .result {
+      font-size: 20px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    .next-btn {
+      background: #ff758c;
+      background: linear-gradient(to right, #ff7eb3, #ff758c);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 18px;
+      border-radius: 30px;
+      margin-top: 30px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .next-btn:hover {
+      background: linear-gradient(to right, #ff758c, #ff7eb3);
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧠 Math Puzzle Challenge</h1>
+    <div class="question" id="question">Loading question...</div>
+    <div class="options" id="options"></div>
+    <div class="result" id="result"></div>
+    <button class="next-btn" onclick="loadPuzzle()">Next Puzzle</button>
+  </div>
+
+  <script>
+    let correctAnswer = null;
+
+    function loadPuzzle() {
+      document.getElementById("result").textContent = "";
+      fetch('/get_puzzle')
+        .then(res => res.json())
+        .then(data => {
+          correctAnswer = data.answer;
+          document.getElementById("question").textContent = data.question;
+          const optionsDiv = document.getElementById("options");
+          optionsDiv.innerHTML = "";
+          data.options.forEach(option => {
+            const btn = document.createElement("button");
+            btn.textContent = option;
+            btn.onclick = () => checkAnswer(option);
+            optionsDiv.appendChild(btn);
+          });
+        });
+    }
+
+    function checkAnswer(selected) {
+      const result = document.getElementById("result");
+      if (selected === correctAnswer) {
+        result.textContent = "✅ Correct!";
+        result.style.color = "#28a745";
+      } else {
+        result.textContent = `❌ Wrong! Correct answer: ${correctAnswer}`;
+        result.style.color = "#dc3545";
+      }
+    }
+
+    window.onload = loadPuzzle;
+  </script>
+</body>
+</html>                                                                                                                                                           
